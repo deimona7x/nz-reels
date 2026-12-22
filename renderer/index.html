@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https: http://127.0.0.1:*; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <title>NZ Reels</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Menu principal">
+      <button id="brandButton" class="brand-button" type="button" aria-label="NZ Reels — ir para o início">
+        <img class="brand-mark" src="../assets/icon.png" alt="" draggable="false">
+        <span class="brand-word"><span class="brand-nz">NZ</span> <span class="brand-reels">Reels</span></span>
+      </button>
+
+      <p class="sidebar-label">Canais</p>
+      <nav id="serviceMenu" class="service-menu" aria-label="Canais disponíveis">
+        <span class="service-menu-loading">Carregando canais...</span>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-footer">
+        <div class="no-ads-badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M6.3 6.3l11.4 11.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M12 8.2v4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            <circle cx="12" cy="15.4" r="1" fill="currentColor"></circle>
+          </svg>
+          <span>Sem anúncios</span>
+        </div>
+        <p class="sidebar-note">Catálogo gratuito<br>Sem login necessário</p>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header id="topbar" class="topbar">
+        <div id="topbarContext" class="topbar-context">
+          <img id="topbarServiceIcon" class="topbar-service-icon" src="../assets/services/pinedrama.png" alt="">
+          <div class="topbar-service-copy">
+            <span id="topbarServiceName" class="topbar-service-name">PineDrama</span>
+            <span id="topbarServiceTagline" class="topbar-service-tagline">Novelas curtas</span>
+          </div>
+        </div>
+
+        <div id="topbarCenter" class="topbar-center">
+          <form id="searchForm" class="search-form" role="search" autocomplete="off">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M16 16l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <input id="searchInput" class="search-input" type="search" maxlength="80" placeholder="Buscar em PineDrama..." aria-label="Buscar novelas">
+            <button class="search-button" type="submit">Buscar</button>
+          </form>
+        </div>
+
+        <div class="topbar-right" aria-label="Informações do aplicativo">
+          <span class="soft-pill free-pill">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3.2 2.4-5 5.2-5 8.1 0 3.6 2.2 6 5 6s5-2.4 5-6C17 8.2 15.2 5.4 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"></path><path d="M12 10v8M9.5 21h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg>
+            Grátis
+          </span>
+          <span class="soft-pill guest-pill">sem login</span>
+        </div>
+      </header>
+
+      <main id="main" class="main">
+        <section id="homeView" class="view home-view" aria-label="Início">
+          <div id="homeLoading" class="state-box loading-box">
+            <span class="spinner" aria-hidden="true"></span>
+            <p id="homeLoadingText">Carregando o catálogo...</p>
+          </div>
+
+          <div id="homeError" class="state-box error-box" hidden>
+            <span class="state-icon" aria-hidden="true">!</span>
+            <h2>Não foi possível abrir o catálogo</h2>
+            <p id="homeErrorText" class="muted"></p>
+            <button id="homeRetryButton" class="primary-button" type="button">Tentar novamente</button>
+          </div>
+
+          <div id="homeContent" hidden>
+            <section id="heroSection" class="hero" hidden aria-label="Destaque"></section>
+
+            <section id="continueSection" class="section continue-section" hidden>
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Sua maratona</p>
+                  <h2>Continuar assistindo</h2>
+                </div>
+                <span id="continueCount" class="muted small"></span>
+              </div>
+              <div id="continueRow" class="continue-row" aria-label="Novelas em andamento"></div>
+            </section>
+
+            <section class="section catalog-section" aria-labelledby="catalogTitle">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Biblioteca</p>
+                  <h2 id="catalogTitle">Novelas</h2>
+                </div>
+                <p class="muted small">Escolha uma categoria e mergulhe na história.</p>
+              </div>
+              <div id="categoryTabs" class="tab-row" role="tablist" aria-label="Categorias de novelas"></div>
+              <div id="catalogGrid" class="collection-grid" aria-live="polite"></div>
+              <div id="catalogFooter" class="footer-row"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="searchView" class="view search-view" hidden aria-label="Resultados da busca">
+          <div class="page-heading-row">
+            <button id="searchBackButton" class="ghost-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              Início
+            </button>
+            <div class="page-title-group">
+              <p class="eyebrow">Busca</p>
+              <h1 id="searchTitle">Resultados</h1>
+              <p id="searchMeta" class="muted"></p>
+            </div>
+          </div>
+          <div id="searchState" class="state-box" hidden></div>
+          <div id="searchGrid" class="collection-grid" aria-live="polite"></div>
+          <div id="searchFooter" class="footer-row"></div>
+        </section>
+
+        <section id="watchView" class="view watch-view" hidden aria-label="Assistir novela">
+          <div class="watch-head">
+            <button id="watchBackButton" class="ghost-button" type="button" aria-label="Voltar" title="Voltar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <span id="watchBackLabel" class="watch-back-button-label">Voltar</span>
+            </button>
+            <div class="watch-title-group">
+              <h1 id="watchTitle" class="watch-title"></h1>
+              <div class="watch-meta">
+                <div id="watchCategories" class="chip-row small" aria-label="Categorias"></div>
+                <span id="watchEpisodeCount" class="muted small"></span>
+              </div>
+            </div>
+            <button id="compactEpisodesButton" class="ghost-button compact-episodes-button"
+              type="button" aria-controls="episodesPanel" aria-expanded="false">Episódios</button>
+          </div>
+
+          <div id="watchLoading" class="state-box loading-box">
+            <span class="spinner" aria-hidden="true"></span>
+            <p>Carregando os episódios...</p>
+          </div>
+
+          <div id="watchError" class="state-box error-box" hidden>
+            <span class="state-icon" aria-hidden="true">!</span>
+            <h2>Não foi possível carregar esta novela</h2>
+            <p id="watchErrorText" class="muted"></p>
+            <button id="watchRetryButton" class="primary-button" type="button">Tentar novamente</button>
+          </div>
+
+          <div id="watchLayout" class="watch-layout" hidden>
+            <section class="player-column" aria-label="Reprodutor">
+              <div class="player-frame">
+                <div id="stageShell" class="stage-shell">
+                  <div id="stage" class="stage portrait" data-aspect="portrait">
+                    <video id="videoPlayer" class="video" controls playsinline preload="metadata" controlslist="nodownload noremoteplayback" disablepictureinpicture></video>
+                    <div id="videoOverlay" class="video-overlay" hidden>
+                      <span id="videoSpinner" class="spinner" aria-hidden="true"></span>
+                      <p id="videoOverlayText">Carregando vídeo...</p>
+                      <button id="videoRetryButton" class="ghost-button overlay-button" type="button" hidden>Tentar novamente</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="player-controls">
+                  <div class="episode-nav">
+                    <button id="prevEpisodeButton" class="icon-button" type="button" aria-label="Episódio anterior" title="Episódio anterior (P)" aria-keyshortcuts="P">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M18 5l-9 7 9 7V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </button>
+                    <div class="now-playing">
+                      <span class="now-playing-eyebrow">Agora</span>
+                      <strong id="nowPlayingLabel">Episódio —</strong>
+                    </div>
+                    <button id="nextEpisodeButton" class="icon-button" type="button" aria-label="Próximo episódio" title="Próximo episódio (N)" aria-keyshortcuts="N">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l9 7-9 7V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </button>
+                  </div>
+                  <div class="player-options">
+                    <span id="prefetchLabel" class="prefetch-label" hidden>Próximo em cache</span>
+                    <span id="aspectBadge" class="aspect-badge" title="Proporção do vídeo">9:16</span>
+                    <label class="toggle-label" title="Avançar sozinho quando o episódio terminar">
+                      <input id="autoNextToggle" type="checkbox" aria-label="Próximo automático" checked>
+                      <span class="toggle-track" aria-hidden="true"></span>
+                      <span>Próximo automático</span>
+                    </label>
+                    <button id="fullscreenButton" class="icon-button" type="button" aria-label="Tela cheia" title="Tela cheia (F)" aria-keyshortcuts="F">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <aside id="episodesPanel" class="episodes-panel" aria-label="Episódios">
+              <div class="episodes-head">
+                <div>
+                  <p class="eyebrow">Capítulos</p>
+                  <h2>Episódios</h2>
+                </div>
+                <span id="episodePanelCount" class="count-pill">0</span>
+              </div>
+              <div id="episodesList" class="episodes-list" role="listbox" aria-label="Lista de episódios"></div>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
